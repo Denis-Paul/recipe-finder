@@ -1,3 +1,107 @@
+# Recipe Finder Application
+
+A Ruby on Rails application that helps users find recipes based on ingredients they have available at home.
+
+## User Stories
+
+### 1. Core Search: As a home cook, I want to find recipes that use ALL my available ingredients
+**Acceptance Criteria:**
+- I can enter multiple ingredients in a search box (comma or space separated)
+- The system shows me only recipes that can be made with ALL the ingredients I have
+- I don't see recipes that require ingredients I don't have
+- The search handles ingredient variations (e.g., "tomato" matches "tomatoes")
+- Results load quickly even with large recipe datasets
+
+### 2. Recipe Details: As a user, I want to see complete recipe information to cook successfully
+**Acceptance Criteria:**
+- I can click on any recipe to see full details including instructions
+- The recipe page shows complete ingredient list with original quantities/descriptions
+- I can see prep time, cook time, ratings, category, and cuisine information
+- I can see the recipe author and total ingredient count
+- The layout is clean and easy to read on mobile devices
+
+### 3. Relevant Results: As a busy cook, I want recipes sorted by simplicity and practicality
+**Acceptance Criteria:**
+- Search results are ordered by fewest total ingredients first (simpler recipes)
+- When browsing without search, I see recipes ordered by simplicity
+- Each recipe card shows key information: rating, time, category, cuisine
+- I can quickly scan ingredient previews to assess recipe complexity
+- The interface provides example searches to get started quickly
+
+## Technical Implementation
+
+### Architecture Decisions
+
+**Database Schema:**
+- **Recipes Table**: Stores recipe metadata (title, cook_time_minutes, prep_time_minutes, ratings, image_url, author, instructions, category_id, cuisine_id, ingredients_count)
+- **Ingredients Table**: Normalized ingredient names to avoid duplicates and enable efficient searching
+- **RecipeIngredients Join Table**: Links recipes to ingredients with original quantity descriptions
+- **Categories & Cuisines Tables**: Organize recipes by type and origin
+
+**Ingredient Matching Algorithm:**
+- Uses IngredientNormalizer service to clean and standardize ingredient names
+- Handles common variations (plurals, measurements, descriptors)
+- Only shows recipes where ALL user ingredients are available
+- Results optimized for performance with proper indexing
+
+**Data Processing:**
+- Custom rake task `db:import_recipes` handles large JSON datasets efficiently
+- Intelligent ingredient normalization removes quantities and descriptors
+- Creates normalized ingredient names for accurate matching
+
+### Technology Stack
+- **Backend**: Ruby on Rails 7.2
+- **Database**: PostgreSQL with an indexed and normalized schema for efficient ingredient matching and full-text search
+- **Frontend**: Server-rendered HTML with responsive CSS
+- **Data Source**: AllRecipes.com recipe dataset
+
+### Key Features
+- Intelligent ingredient normalization and matching
+- Relevance-based recipe scoring and ranking
+- Mobile-responsive design
+- Fast search performance with database indexing
+- Clean, intuitive user interface
+
+# Recipe Finder Application
+
+**Live Application:** -
+
+## Setup Instructions
+
+1. **Install dependencies:**
+   ```bash
+   bundle install
+   ```
+
+2. **Setup database:**
+   ```bash
+   rails db:create
+   rails db:migrate
+   ```
+
+3. **Seed with recipe data:**
+   ```bash
+   rails db:seed
+   ```
+
+4. **Start the server:**
+   ```bash
+   rails server
+   ```
+
+5. **Visit the application:**
+   Open http://localhost:3000 in your browser
+
+## Usage
+
+- Enter ingredients you have available (e.g., "chicken, rice, onions")
+- View recipes that use ALL your ingredients
+- Results are sorted by simplicity (fewest total ingredients)
+- Click any recipe to see full details, instructions, and ingredient list
+- Use example searches to get started quickly
+
+---
+
 # Problem statement
 
 ### _It's dinner time!_ Create an application that helps users find the most relevant recipes that they can prepare with the ingredients that they have at home

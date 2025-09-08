@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title><%= @recipe.title %> - Recipe Finder</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <%= stylesheet_link_tag 'recipe_show', 'data-turbo-track': 'reload' %>
+</head>
+<body>
+  <%= link_to "← Back to recipes", recipes_path, class: "back-link" %>
+
+  <div class="recipe-header">
+    <h1 class="recipe-title"><%= @recipe.title %></h1>
+    
+    <div class="recipe-meta">
+      <% if @recipe.total_time_minutes && @recipe.total_time_minutes > 0 %>
+        <div class="meta-item">
+          <div class="meta-label">Total Time</div>
+          <div class="meta-value"><%= @recipe.total_time_minutes %> min</div>
+        </div>
+      <% end %>
+      
+      <% if @recipe.cook_time_minutes && @recipe.cook_time_minutes > 0 %>
+        <div class="meta-item">
+          <div class="meta-label">Cook Time</div>
+          <div class="meta-value"><%= @recipe.cook_time_minutes %> min</div>
+        </div>
+      <% end %>
+      
+      <% if @recipe.prep_time_minutes && @recipe.prep_time_minutes > 0 %>
+        <div class="meta-item">
+          <div class="meta-label">Prep Time</div>
+          <div class="meta-value"><%= @recipe.prep_time_minutes %> min</div>
+        </div>
+      <% end %>
+      
+      <div class="meta-item">
+        <div class="meta-label">Ingredients</div>
+        <div class="meta-value"><%= @recipe.ingredients_count %></div>
+      </div>
+      
+      <% if @recipe.ratings.present? && @recipe.ratings > 0 %>
+        <div class="meta-item">
+          <div class="meta-label">Rating</div>
+          <div class="meta-value"><%= @recipe.ratings.round(1) %></div>
+        </div>
+      <% end %>
+    </div>
+
+    <div style="margin-bottom: 15px;">
+      <% if @recipe.category %>
+        <span class="category-tag"><%= @recipe.category.name %></span>
+      <% end %>
+      <% if @recipe.cuisine %>
+        <span class="category-tag" style="margin-left: 10px;"><%= @recipe.cuisine.name %></span>
+      <% end %>
+    </div>
+  </div>
+
+  <% if @recipe.image_url.present? %>
+    <img src="<%= @recipe.image_url %>" alt="<%= @recipe.title %>" class="recipe-image" onerror="this.src='data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMzAwIiBoZWlnaHQ9IjIwMCIgdmlld0JveD0iMCAwIDMwMCAyMDAiIGZpbGw9Im5vbmUiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+CjxyZWN0IHdpZHRoPSIzMDAiIGhlaWdodD0iMjAwIiBmaWxsPSIjRjVGNUY1Ii8+CjxwYXRoIGQ9Ik0xMjAgODBIMTgwVjEyMEgxMjBWODBaIiBmaWxsPSIjRERERUUiLz4KPHN2ZyB3aWR0aD0iNDAiIGhlaWdodD0iNDAiIHZpZXdCb3g9IjAgMCA0MCA0MCIgZmlsbD0ibm9uZSIgeD0iMTMwIiB5PSI5MCI+CjxwYXRoIGQ9Ik0yMCAzNUMxNi4xIDM1IDEzIDMxLjkgMTMgMjhWMTJDMTMgOC4xIDE2LjEgNSAyMCA1UzI3IDguMSAyNyAxMlYyOEMyNyAzMS45IDIzLjkgMzUgMjAgMzVaTTIwIDhDMTcuOCA4IDE2IDkuOCAxNiAxMlYyOEMxNiAzMC4yIDE3LjggMzIgMjAgMzJTMjQgMzAuMiAyNCAyOFYxMkMyNCA5LjggMjIuMiA4IDIwIDhaIiBmaWxsPSIjOTk5Ii8+CjxwYXRoIGQ9Ik0yMCAyM0MxOC45IDIzIDE4IDIyLjEgMTggMjFWMTVDMTggMTMuOSAxOC45IDEzIDIwIDEzUzIyIDEzLjkgMjIgMTVWMjFDMjIgMjIuMSAyMS4xIDIzIDIwIDIzWiIgZmlsbD0iIzk5OSIvPgo8L3N2Zz4KPHRleHQgeD0iMTUwIiB5PSIxNTAiIGZvbnQtZmFtaWx5PSJBcmlhbCwgc2Fucy1zZXJpZiIgZm9udC1zaXplPSIxNCIgZmlsbD0iIzk5OSIgdGV4dC1hbmNob3I9Im1pZGRsZSI+UmVjaXBlIEltYWdlPC90ZXh0Pgo8L3N2Zz4K'">
+  <% else %>
+    <div class="recipe-image" style="background: #f5f5f5; display: flex; align-items: center; justify-content: center; color: #999; font-size: 16px; height: 300px;">Recipe Image</div>
+  <% end %>
+
+  <div class="ingredients-section">
+    <h2 class="section-title">
+      Ingredients 
+      <span style="font-size: 16px; color: #666; font-weight: normal;">
+        (<%= @recipe_ingredients.count %> items)
+      </span>
+    </h2>
+    
+    <ul class="ingredients-list">
+      <% @recipe_ingredients.each do |recipe_ingredient| %>
+        <li class="ingredient-item">
+          <span class="ingredient-description">
+            <%= recipe_ingredient.description.titleize %>
+          </span>
+        </li>
+      <% end %>
+    </ul>
+  </div>
+
+  <% if @recipe.instructions.present? %>
+    <div class="ingredients-section" style="margin-top: 30px;">
+      <h2 class="section-title">Instructions</h2>
+      <div style="line-height: 1.6; color: #333;">
+        <%= simple_format(@recipe.instructions) %>
+      </div>
+    </div>
+  <% end %>
+</body>
+</html>
