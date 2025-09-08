@@ -64,36 +64,10 @@ A Ruby on Rails application that helps users find recipes based on ingredients t
 
 **Live Application:** https://recipe-finder-app-ac79c91d7e6d.herokuapp.com/
 
-## Setup Instructions
-
-1. **Install dependencies:**
-   ```bash
-   bundle install
-   ```
-
-2. **Setup database:**
-   ```bash
-   rails db:create
-   rails db:migrate
-   ```
-
-3. **Seed with recipe data:**
-   ```bash
-   rails db:seed
-   ```
-
-4. **Start the server:**
-   ```bash
-   rails server
-   ```
-
-5. **Visit the application:**
-   Open http://localhost:3000 in your browser
-
 ## Usage
 
 - Enter ingredients you have available (e.g., "chicken, rice, onions")
-- View recipes that use ALL your ingredients
+- View recipes that use all your ingredients
 - Results are sorted by simplicity (fewest total ingredients)
 - Click any recipe to see full details, instructions, and ingredient list
 - Use example searches to get started quickly
