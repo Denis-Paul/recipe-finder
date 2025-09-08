@@ -30,7 +30,6 @@ gem "bootsnap", require: false
 
 gem "rspec-rails", group: %i[test development]
 gem "kaminari"
-gem 'json-stream'
 
 group :development, :test do
   # See https://guides.rubyonrails.org/debugging_rails_applications.html#debugging-with-the-debug-gem
