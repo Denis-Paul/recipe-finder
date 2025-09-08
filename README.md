@@ -6,9 +6,9 @@ A Ruby on Rails application that helps users find recipes based on ingredients t
 
 ### 1. Core Search: As a home cook, I want to find recipes that use ALL my available ingredients
 **Acceptance Criteria:**
-- I can enter multiple ingredients in a search box (comma or space separated)
-- The system shows me only recipes that can be made with ALL the ingredients I have
-- I don't see recipes that require ingredients I don't have
+- I can enter multiple ingredients in a search box (comma separated)
+- The system shows me only recipes that can be made with all the ingredients I have, plus recipes that require ingredients I don't have
+- I can filter recipes by minimum rating (3+ stars, 4+ stars, 4.5+ stars) to find highly-rated recipes
 - The search handles ingredient variations (e.g., "tomato" matches "tomatoes")
 - Results load quickly even with large recipe datasets
 
@@ -17,8 +17,8 @@ A Ruby on Rails application that helps users find recipes based on ingredients t
 - I can click on any recipe to see full details including instructions
 - The recipe page shows complete ingredient list with original quantities/descriptions
 - I can see prep time, cook time, ratings, category, and cuisine information
-- I can see the recipe author and total ingredient count
-- The layout is clean and easy to read on mobile devices
+- I can see the recipe total ingredient count
+- The layout is clean and easy to read
 
 ### 3. Relevant Results: As a busy cook, I want recipes sorted by simplicity and practicality
 **Acceptance Criteria:**
@@ -41,61 +41,33 @@ A Ruby on Rails application that helps users find recipes based on ingredients t
 **Ingredient Matching Algorithm:**
 - Uses IngredientNormalizer service to clean and standardize ingredient names
 - Handles common variations (plurals, measurements, descriptors)
-- Only shows recipes where ALL user ingredients are available
 - Results optimized for performance with proper indexing
 
 **Data Processing:**
 - Custom rake task `db:import_recipes` handles large JSON datasets efficiently
-- Intelligent ingredient normalization removes quantities and descriptors
+- Ingredient normalization removes quantities and descriptors
 - Creates normalized ingredient names for accurate matching
 
 ### Technology Stack
-- **Backend**: Ruby on Rails 7.2
+- **Backend**: Ruby 3.2.0, and Rails 7.2
 - **Database**: PostgreSQL with an indexed and normalized schema for efficient ingredient matching and full-text search
 - **Frontend**: Server-rendered HTML with responsive CSS
 - **Data Source**: AllRecipes.com recipe dataset
 
 ### Key Features
-- Intelligent ingredient normalization and matching
-- Relevance-based recipe scoring and ranking
-- Mobile-responsive design
+- Ingredient normalization and matching
+- Relevance-based recipe rating
 - Fast search performance with database indexing
 - Clean, intuitive user interface
 
 # Recipe Finder Application
 
-**Live Application:** -
-
-## Setup Instructions
-
-1. **Install dependencies:**
-   ```bash
-   bundle install
-   ```
-
-2. **Setup database:**
-   ```bash
-   rails db:create
-   rails db:migrate
-   ```
-
-3. **Seed with recipe data:**
-   ```bash
-   rails db:seed
-   ```
-
-4. **Start the server:**
-   ```bash
-   rails server
-   ```
-
-5. **Visit the application:**
-   Open http://localhost:3000 in your browser
+**Live Application:** https://recipe-finder-app-ac79c91d7e6d.herokuapp.com/
 
 ## Usage
 
 - Enter ingredients you have available (e.g., "chicken, rice, onions")
-- View recipes that use ALL your ingredients
+- View recipes that use all your ingredients
 - Results are sorted by simplicity (fewest total ingredients)
 - Click any recipe to see full details, instructions, and ingredient list
 - Use example searches to get started quickly
