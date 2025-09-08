@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Recipe Finder - Find Recipes with Your Ingredients</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <%= stylesheet_link_tag 'recipes', 'data-turbo-track': 'reload' %>
+</head>
+<body>
+  <div class="header">
+    <h1>Recipe Finder</h1>
+    <p>Find delicious recipes you can make with ingredients you have at home</p>
+  </div>
+
+  <div class="search-container">
+    <%= form_with url: recipes_path, method: :get, local: true, class: "search-form" do |form| %>
+      <%= form.text_field :ingredients, 
+          placeholder: "Enter ingredients (e.g., chicken, tomatoes, onions)", 
+          value: @ingredients_input,
+          class: "search-input" %>
+      <%= form.select :min_rating, 
+          options_for_select([
+            ['Any Rating', ''],
+            ['3+ Stars', '3'],
+            ['4+ Stars', '4'],
+            ['4.5+ Stars', '4.5']
+          ], @min_rating),
+          {},
+          { class: "search-input", style: "flex: 0 0 150px; margin-left: 10px;" } %>
+      <%= form.submit "Find Recipes", class: "search-button" %>
+      <%= link_to "Reset", recipes_path, class: "search-button", style: "background: #6c757d; margin-left: 10px; text-decoration: none;" %>
+    <% end %>
+    
+    <div class="example-searches">
+      <strong>Try these ingredients:</strong>
+      <%= link_to "chicken, rice", recipes_path(ingredients: "chicken, rice"), class: "example-link" %>
+      <%= link_to "tomatoes, cheese", recipes_path(ingredients: "tomatoes, cheese"), class: "example-link" %>
+      <%= link_to "pasta, garlic", recipes_path(ingredients: "pasta, garlic"), class: "example-link" %>
+    </div>
+  </div>
+
+  <% if @ingredients_input.present? %>
+    <div style="margin-bottom: 20px;">
+      <h2>Recipes for: <%= @available_ingredients.join(", ") %></h2>
+      <p><%= @total_count %> recipes found (page <%= @current_page %> of <%= @total_pages %>)</p>
+    </div>
+  <% else %>
+    <div style="margin-bottom: 20px;">
+      <h2>All Recipes</h2>
+      <p><%= @total_count %> recipes found (page <%= @current_page %> of <%= @total_pages %>)</p>
+    </div>
+  <% end %>
+
+  <% if @recipes.any? %>
+    <div class="recipe-grid">
+      <% @recipes.each do |recipe| %>
+        <div class="recipe-card">
+          <% if recipe.image_url.present? %>
+            <img src="<%= recipe.image_url %>" alt="<%= recipe.title %>" class="recipe-image" onerror="this.src='data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMzAwIiBoZWlnaHQ9IjIwMCIgdmlld0JveD0iMCAwIDMwMCAyMDAiIGZpbGw9Im5vbmUiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+CjxyZWN0IHdpZHRoPSIzMDAiIGhlaWdodD0iMjAwIiBmaWxsPSIjRjVGNUY1Ii8+CjxwYXRoIGQ9Ik0xMjAgODBIMTgwVjEyMEgxMjBWODBaIiBmaWxsPSIjRERERUUiLz4KPHN2ZyB3aWR0aD0iNDAiIGhlaWdodD0iNDAiIHZpZXdCb3g9IjAgMCA0MCA0MCIgZmlsbD0ibm9uZSIgeD0iMTMwIiB5PSI5MCI+CjxwYXRoIGQ9Ik0yMCAzNUMxNi4xIDM1IDEzIDMxLjkgMTMgMjhWMTJDMTMgOC4xIDE2LjEgNSAyMCA1UzI3IDguMSAyNyAxMlYyOEMyNyAzMS45IDIzLjkgMzUgMjAgMzVaTTIwIDhDMTcuOCA4IDE2IDkuOCAxNiAxMlYyOEMxNiAzMC4yIDE3LjggMzIgMjAgMzJTMjQgMzAuMiAyNCAyOFYxMkMyNCA5LjggMjIuMiA4IDIwIDhaIiBmaWxsPSIjOTk5Ii8+CjxwYXRoIGQ9Ik0yMCAyM0MxOC45IDIzIDE4IDIyLjEgMTggMjFWMTVDMTggMTMuOSAxOC45IDEzIDIwIDEzUzIyIDEzLjkgMjIgMTVWMjFDMjIgMjIuMSAyMS4xIDIzIDIwIDIzWiIgZmlsbD0iIzk5OSIvPgo8L3N2Zz4KPHRleHQgeD0iMTUwIiB5PSIxNTAiIGZvbnQtZmFtaWx5PSJBcmlhbCwgc2Fucy1zZXJpZiIgZm9udC1zaXplPSIxNCIgZmlsbD0iIzk5OSIgdGV4dC1hbmNob3I9Im1pZGRsZSI+UmVjaXBlIEltYWdlPC90ZXh0Pgo8L3N2Zz4K'">
+          <% else %>
+            <div class="recipe-image" style="background: #f5f5f5; display: flex; align-items: center; justify-content: center; color: #999; font-size: 14px;">Recipe Image</div>
+          <% end %>
+          
+          <div class="recipe-content">
+            <div class="recipe-title">
+              <%= link_to recipe.title, recipe_path(recipe), style: "text-decoration: none; color: inherit;" %>
+            </div>
+            
+            <div class="recipe-meta">
+              <span class="rating">
+                <% if recipe.ratings.present? && recipe.ratings > 0 %>
+                  <%= recipe.ratings.round(1) %>
+                <% else %>
+                  Recipe
+                <% end %>
+              </span>
+              <span>
+                <% if recipe.total_time_minutes && recipe.total_time_minutes > 0 %>
+                  <%= recipe.total_time_minutes %> min
+                <% else %>
+                  Quick recipe
+                <% end %>
+              </span>
+            </div>
+
+            <div class="ingredients-preview">
+              <% ingredient_names = recipe.ingredients.limit(4).pluck(:name) %>
+              <%= ingredient_names.join(", ") %>
+              <% if recipe.ingredients_count > 4 %>
+                and <%= recipe.ingredients_count - 4 %> more ingredients
+              <% end %>
+            </div>
+
+            <div style="font-size: 12px; color: #999; margin-top: 10px;">
+              <% if recipe.category %>
+                <%= recipe.category.name %>
+              <% end %>
+              <% if recipe.cuisine && recipe.category %>
+                • <%= recipe.cuisine.name %>
+              <% elsif recipe.cuisine %>
+                <%= recipe.cuisine.name %>
+              <% end %>
+            </div>
+          </div>
+        </div>
+      <% end %>
+    </div>
+    
+    <!-- Pagination -->
+    <% if @total_pages > 1 %>
+      <div style="text-align: center; margin: 30px 0; padding: 20px;">
+        <div style="display: inline-flex; gap: 10px; align-items: center;">
+          <% if @current_page > 1 %>
+            <%= link_to "← Previous", recipes_path(ingredients: @ingredients_input, min_rating: @min_rating, page: @current_page - 1), 
+                style: "padding: 8px 16px; background: #007bff; color: white; text-decoration: none; border-radius: 4px;" %>
+          <% end %>
+          
+          <% start_page = [@current_page - 2, 1].max %>
+          <% end_page = [start_page + 4, @total_pages].min %>
+          <% start_page = [end_page - 4, 1].max if end_page - start_page < 4 %>
+          
+          <% if start_page > 1 %>
+            <%= link_to "1", recipes_path(ingredients: @ingredients_input, min_rating: @min_rating, page: 1), 
+                style: "padding: 8px 12px; background: #f8f9fa; color: #007bff; text-decoration: none; border-radius: 4px; border: 1px solid #dee2e6;" %>
+            <% if start_page > 2 %>
+              <span style="padding: 8px 4px;">...</span>
+            <% end %>
+          <% end %>
+          
+          <% (start_page..end_page).each do |page| %>
+            <% if page == @current_page %>
+              <span style="padding: 8px 12px; background: #007bff; color: white; border-radius: 4px; font-weight: bold;"><%= page %></span>
+            <% else %>
+              <%= link_to page, recipes_path(ingredients: @ingredients_input, min_rating: @min_rating, page: page), 
+                  style: "padding: 8px 12px; background: #f8f9fa; color: #007bff; text-decoration: none; border-radius: 4px; border: 1px solid #dee2e6;" %>
+            <% end %>
+          <% end %>
+          
+          <% if end_page < @total_pages %>
+            <% if end_page < @total_pages - 1 %>
+              <span style="padding: 8px 4px;">...</span>
+            <% end %>
+            <%= link_to @total_pages, recipes_path(ingredients: @ingredients_input, min_rating: @min_rating, page: @total_pages), 
+                style: "padding: 8px 12px; background: #f8f9fa; color: #007bff; text-decoration: none; border-radius: 4px; border: 1px solid #dee2e6;" %>
+          <% end %>
+          
+          <% if @current_page < @total_pages %>
+            <%= link_to "Next →", recipes_path(ingredients: @ingredients_input, min_rating: @min_rating, page: @current_page + 1), 
+                style: "padding: 8px 16px; background: #007bff; color: white; text-decoration: none; border-radius: 4px;" %>
+          <% end %>
+        </div>
+      </div>
+    <% end %>
+  <% else %>
+    <div class="no-results">
+      <% if @ingredients_input.present? %>
+        <h3>No recipes found</h3>
+        <p>Try different ingredients or check your spelling</p>
+      <% else %>
+        <h3>Start by entering some ingredients!</h3>
+        <p>Tell us what you have in your kitchen and we'll find recipes for you</p>
+      <% end %>
+    </div>
+  <% end %>
+</body>
+</html>
