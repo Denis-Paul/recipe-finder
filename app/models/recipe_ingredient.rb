@@ -11,7 +11,7 @@ class RecipeIngredient < ApplicationRecord
 
   private
 
-  def update_recipe_ingredients_count
+  def update_recipe_ingredients_count # TODO: replace with a counter_cache, e.g. `belongs_to :recipe, counter_cache: true`
     recipe.update_ingredients_count!
   end
 end

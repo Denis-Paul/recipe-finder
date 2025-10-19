@@ -1,4 +1,5 @@
-class IngredientNormalizer
+class IngredientNormalizer # TODO: define it as a module
+  # TODO: move list into its own database table; allow the list to be managed dynamically through an admin interface
   CORE_INGREDIENTS = %w[
     all-purpose flour whole wheat flour self-rising flour bread flour
     baking powder baking soda brown sugar confectioners sugar

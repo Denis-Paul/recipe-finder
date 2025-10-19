@@ -11,6 +11,7 @@ namespace :db do
     batch_size = 50
 
     puts "Clearing existing recipe data..."
+    # destroy_all instantiates every ActiveRecord object and runs its callbacks, which is very slow for thousands of records. 
     RecipeIngredient.delete_all
     Recipe.delete_all
     Ingredient.delete_all
