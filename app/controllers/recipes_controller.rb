@@ -17,6 +17,7 @@ class RecipesController < ApplicationController
       @recipes = @recipes.with_rating_above(@min_rating.to_f)
     end
     
+    # TODO: replace custom pagination with kaminari
     page = (params[:page] || 1).to_i
     per_page = 21
     offset = (page - 1) * per_page
